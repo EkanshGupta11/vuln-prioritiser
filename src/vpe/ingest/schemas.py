@@ -1,7 +1,7 @@
 from datetime import date
 from typing import Literal
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 
 class StrictModel(BaseModel):
@@ -19,16 +19,16 @@ class Asset(StrictModel):
     operating_system: str | None = None
     zone: str | None = None
 
-    criticality_score: float = Field(ge=0, le=1)
+    criticality_score: float | None = Field(default=None, ge=0, le=1)
     exposure_score: float | None = Field(default=None, ge=0, le=1)
     criticality_level: int | None = Field(default=None, ge=1, le=5)
 
     safety_critical: bool = False
-    internet_exposed: bool = False
-    reachable_from_corporate_it: bool = False
-    remote_access_enabled: bool = False
+    internet_exposed: bool | None = None
+    reachable_from_corporate_it: bool | None = None
+    remote_access_enabled: bool | None = None
 
-    patching_feasible: bool = True
+    patching_feasible: bool | None = None
     maintenance_window: str | None = None
 
 
@@ -45,7 +45,7 @@ class Vulnerability(StrictModel):
     epss_score: float | None = Field(default=None, ge=0, le=1)
     epss_percentile: float | None = Field(default=None, ge=0, le=1)
 
-    is_kev: bool = False
+    is_kev: bool | None = None
     kev_date_added: date | None = None
     kev_due_date: date | None = None
     kev_ransomware_campaign_use: bool | None = None
@@ -59,9 +59,15 @@ class Finding(StrictModel):
     finding_id: str = Field(min_length=1)
     asset_id: str = Field(min_length=1)
     cve_id: str = Field(pattern=r"^CVE-\d{4}-\d{4,}$")
-    patching_feasible: bool = True
+    patching_feasible: bool | None = None
 
 
 class EnrichedFinding(Finding):
     vulnerability: Vulnerability
     data_flags: list[str] = Field(default_factory=list)
+
+    @model_validator(mode="after")
+    def validate_vulnerability_reference(self):
+        if self.cve_id != self.vulnerability.cve_id:
+            raise ValueError("finding cve_id must match the enriched vulnerability cve_id")
+        return self
