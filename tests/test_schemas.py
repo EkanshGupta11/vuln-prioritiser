@@ -21,6 +21,18 @@ def test_valid_asset():
     assert asset.product_version == "2.4"
 
 
+def test_asset_allows_unknown_inventory_values():
+    asset = Asset(
+        asset_id="ASSET002",
+        asset_name="Legacy PLC",
+        asset_type="OT",
+    )
+
+    assert asset.criticality_score is None
+    assert asset.exposure_score is None
+    assert asset.patching_feasible is None
+
+
 def test_asset_rejects_out_of_range_criticality():
     with pytest.raises(ValidationError):
         Asset(
@@ -42,12 +54,12 @@ def test_asset_rejects_unknown_fields():
         )
 
 
-def test_vulnerability_accepts_missing_feed_values():
+def test_vulnerability_keeps_missing_feed_values_unknown():
     vulnerability = Vulnerability(cve_id="CVE-2026-1234")
 
     assert vulnerability.cvss_score is None
     assert vulnerability.epss_score is None
-    assert vulnerability.is_kev is False
+    assert vulnerability.is_kev is None
 
 
 def test_vulnerability_rejects_invalid_cvss_score():
@@ -93,4 +105,15 @@ def test_enriched_finding_keeps_missing_data_explicit():
 
     assert finding.vulnerability.cvss_score is None
     assert finding.vulnerability.epss_score is None
+    assert finding.vulnerability.is_kev is None
     assert finding.data_flags == ["missing_cvss", "missing_epss"]
+
+
+def test_enriched_finding_rejects_mismatched_cve():
+    with pytest.raises(ValidationError):
+        EnrichedFinding(
+            finding_id="F001",
+            asset_id="ASSET001",
+            cve_id="CVE-2026-1234",
+            vulnerability=Vulnerability(cve_id="CVE-2026-5678"),
+        )
