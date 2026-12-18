@@ -1,0 +1,17 @@
+pandas
+pydantic
+requests
+fastapi
+uvicorn
+streamlit
+plotly
+PyYAML
+faker
+scipy
+
+[dev]
+pytest
+pytest-cov
+ruff
+pre-commit
+httpx

@@ -1,0 +1,16 @@
+﻿weights:
+  severity: 0.20
+  likelihood: 0.35
+  criticality: 0.25
+  exposure: 0.20
+
+scoring:
+  formula: "100 * (0.20*S + 0.35*L + 0.25*C + 0.20*E)"
+  minimum: 0
+  maximum: 100
+
+tiers:
+  critical: 80
+  high: 60
+  medium: 30
+  low: 0

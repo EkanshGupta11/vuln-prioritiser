@@ -1,0 +1,20 @@
+﻿controls:
+  - id: network_segmentation
+    name: Network segmentation
+    applicable_to: [IT, OT]
+
+  - id: access_restriction
+    name: Restrict network access
+    applicable_to: [IT, OT]
+
+  - id: monitoring
+    name: Enhanced monitoring
+    applicable_to: [IT, OT]
+
+  - id: virtual_patching
+    name: Virtual patching
+    applicable_to: [IT, OT]
+
+  - id: isolation
+    name: Asset isolation
+    applicable_to: [IT, OT]

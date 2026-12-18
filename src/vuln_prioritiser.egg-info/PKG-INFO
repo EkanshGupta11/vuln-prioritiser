@@ -1,0 +1,21 @@
+Metadata-Version: 2.4
+Name: vuln-prioritiser
+Version: 0.1.0
+Summary: Risk-based vulnerability prioritisation engine for IT and OT assets
+Requires-Python: >=3.11
+Requires-Dist: pandas
+Requires-Dist: pydantic
+Requires-Dist: requests
+Requires-Dist: fastapi
+Requires-Dist: uvicorn
+Requires-Dist: streamlit
+Requires-Dist: plotly
+Requires-Dist: PyYAML
+Requires-Dist: faker
+Requires-Dist: scipy
+Provides-Extra: dev
+Requires-Dist: pytest; extra == "dev"
+Requires-Dist: pytest-cov; extra == "dev"
+Requires-Dist: ruff; extra == "dev"
+Requires-Dist: pre-commit; extra == "dev"
+Requires-Dist: httpx; extra == "dev"
