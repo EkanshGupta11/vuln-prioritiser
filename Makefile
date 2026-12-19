@@ -14,7 +14,7 @@ synth:
 	@echo "Synthetic data generator not implemented yet."
 
 enrich:
-	@echo "Enrichment pipeline not implemented yet."
+	python -m vpe.enrich.cli --input $(INPUT) --output $(OUTPUT)
 
 score:
 	@echo "Scoring engine not implemented yet."

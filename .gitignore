@@ -11,3 +11,7 @@ htmlcov/
 .vscode/
 data/raw/*
 !data/raw/.gitkeep
+# Generated live-feed cache snapshots
+data/cache/
+# Generated enrichment outputs
+data/processed/
