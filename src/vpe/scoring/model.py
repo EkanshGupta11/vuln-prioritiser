@@ -159,18 +159,19 @@ def score_dataframe(
     if cfg is None:
         cfg = load_scoring_config()
 
-    assets_idx = assets.set_index("asset_id", drop=False)
+    # Build a normal dictionary once instead of performing a Pandas
+    # index lookup for every finding. Keep the first row for duplicate IDs.
+    asset_lookup: dict[Any, dict[str, Any]] = {}
+    for asset_row in assets.to_dict(orient="records"):
+        asset_lookup.setdefault(asset_row.get("asset_id"), asset_row)
+
     rows: list[dict[str, Any]] = []
 
-    for _, frow in findings.iterrows():
-        f = frow.to_dict()
+    for f in findings.to_dict(orient="records"):
         aid = f.get("asset_id")
-        if aid not in assets_idx.index:
+        asset = asset_lookup.get(aid)
+        if asset is None:
             continue
-        a = assets_idx.loc[aid]
-        if isinstance(a, pd.DataFrame):
-            a = a.iloc[0]
-        asset = a.to_dict()
         result = score_one(f, asset, cfg)
         rows.append(
             {
